@@ -1,0 +1,456 @@
+
+  // ==========1==============
+  // An array is a special variable that stores multiple values in a single
+  // variable, in an ordered list.
+
+  // ==========2==============
+  // Index.
+
+  // ==========3==============
+  // 0
+
+  // ==========4==============
+  var numbers = [10, 20, 30, 40];
+  console.log(numbers[2]); // 30
+
+  // ==========5==============
+  // The index of 40 is 3.
+  console.log(numbers.indexOf(40)); // 3
+
+
+
+// ---------- 2. CREATING ARRAYS ----------
+{
+  // ==========1==============
+  // 1) Array literal: []
+  // 2) Array constructor: new Array()
+
+  // ==========2==============
+  // The array literal [] is recommended.
+
+  // ==========3==============
+  var students = ["Jenil", "Mahir", "Priyesha", "Yashvi"];
+  console.log(students);
+
+  // ==========4==============
+  var marks = new Array(85, 90, 78);
+  console.log(marks);
+
+  // ==========5==============
+  // The "new" keyword.
+}
+
+
+// ---------- 3. ACCESSING VALUES IN AN ARRAY ----------
+{
+  // ==========1==============
+  // The index inside square brackets, like arrayName[index].
+
+  // ==========2==============
+  var students = ["Jenil", "Mahir", "Priyesha"];
+  console.log(students[0]); // Jenil
+
+  // ==========3==============
+  console.log(students[2]); // Priyesha
+
+  // ==========4==============
+  console.log(students[10]); // undefined
+
+  // ==========5==============
+  var colors = ["Red", "Blue", "Green"];
+  console.log(colors[0]);
+}
+
+
+// ---------- 4. UPDATING VALUES ----------
+{
+  // ==========1==============
+  // Assign a new value to that index: arr[index] = newValue;
+
+  // ==========2==============
+  var marks = [80, 75, 90];
+  marks[1] = 95;
+
+  // ==========3==============
+  console.log(marks); // [80, 95, 90]
+
+  // ==========4==============
+  // False. Simple assignment is enough; there is no update() method.
+
+  // ==========5==============
+  // Yes. The value is stored at that index, the array length grows, and the
+  // skipped positions become empty slots (a sparse array).
+  var gap = [1, 2, 3];
+  gap[6] = 99;
+  console.log(gap);        // [1, 2, 3, <3 empty items>, 99]
+  console.log(gap.length); // 7
+}
+
+
+// ---------- 5. ARRAY LENGTH ----------
+{
+  // ==========1==============
+  // length
+
+  // ==========2==============
+  var arr = [1, 2, 3, 4];
+  console.log(arr.length); // 4
+
+  // ==========3==============
+  var empty = [];
+  console.log(empty.length); // 0
+
+  // ==========4==============
+  // It tells us how many items are in the array, so we can loop through all
+  // elements without hard-coding the size and always find the last index
+  // (length - 1) or the next free index (length).
+
+  // ==========5==============
+  // It is a property. No parentheses are used.
+}
+
+
+// ---------- 6. LOOPING THROUGH ARRAYS ----------
+{
+  // ==========1==============
+  // A for loop and a while loop.
+
+  // ==========2==============
+  // i < array.length
+
+  // ==========3==============
+  // The increment (i++) is placed after the array access statement, at the
+  // end of the loop body.
+  var students = ["Jenil", "Mahir", "Priyesha"];
+  var w = 0;
+  while (w < students.length) {
+    console.log(students[w]);
+    w++;
+  }
+
+  // ==========4==============
+  for (var i = 0; i < students.length; i++) {
+    console.log(students[i]);
+  }
+
+  // ==========5==============
+  // The loop runs one extra time with i = students.length, which is not a
+  // valid index, so students[i] is undefined and "undefined" is printed.
+  for (var j = 0; j <= students.length; j++) {
+    console.log(students[j]);
+  }
+
+  // ==========6==============
+  var subject = ["Maths", "Science", "English"];
+  for (var s of subject) {
+    console.log(s);
+  }
+
+  // ==========7==============
+  // It is shorter and cleaner: no index variable, no length check, and no
+  // off-by-one mistakes.
+
+  // ==========8==============
+  // As written, the code gives a SyntaxError because the closing bracket of
+  // console.log( is missing. Even after fixing that, indexOf(color) alone
+  // gives ReferenceError: indexOf is not defined, because indexOf is an
+  // array method and must be called as colors.indexOf(color).
+  // Corrected code and output:
+  const colors = ["Red", "Blue", "Green"];
+  for (const color of colors) {
+    console.log(color, colors.indexOf(color));
+  }
+  // Red 0
+  // Blue 1
+  // Green 2
+}
+
+
+// ---------- 7. ADDING ELEMENTS TO ARRAYS ----------
+{
+  // ==========1==============
+  // push()
+
+  // ==========2==============
+  // unshift()
+
+  // ==========3==============
+  let nums = [1, 2, 3];
+  nums.push(4);
+  console.log(nums); // [1, 2, 3, 4]
+
+  // ==========4==============
+  nums.unshift(0);
+  console.log(nums); // [0, 1, 2, 3, 4]
+
+  // ==========5==============
+  // True. Both change the original array.
+}
+
+
+// ---------- 8. REMOVING ELEMENTS ----------
+{
+  // ==========1==============
+  // pop()
+
+  // ==========2==============
+  // shift()
+
+  // ==========3==============
+  // pop() removes the last element (500). The array becomes
+  // [100, 200, 300, 400].
+  let nums = [100, 200, 300, 400, 500];
+  nums.pop();
+  console.log(nums);
+
+  // ==========4==============
+  // shift() removes the first element (100). The array becomes
+  // [200, 300, 400].
+  nums.shift();
+  console.log(nums);
+
+  // ==========5==============
+  // Both modify the array and also return the removed element.
+  let temp = [1, 2, 3];
+  console.log(temp.pop());   // 3
+  console.log(temp.shift()); // 1
+}
+
+
+// ---------- 9. SEARCHING IN ARRAYS ----------
+{
+  // ==========1==============
+  // The index of the first matching element.
+
+  // ==========2==============
+  // -1
+
+  // ==========3==============
+  const names = ["Jenil", "Mahir", "Arjun"];
+  console.log(names.indexOf("Mahir")); // 1
+
+  // ==========4==============
+  console.log(names.indexOf("Krishna")); // -1
+
+  // ==========5==============
+  var students = ["Jenil", "Priyesha", "Yashvi"];
+  console.log(students.indexOf("Priyesha"));
+}
+
+
+// ---------- 10. ARRAY WITH DIFFERENT DATA TYPES ----------
+{
+  // ==========1==============
+  // Yes. A JavaScript array can hold mixed types.
+
+  // ==========2==============
+  const data = [100, "Hello", true, null];
+  console.log(data);
+
+  // ==========3==============
+  // Use the typeof operator on each element, for example in a loop.
+  // Note: typeof null returns "object" (a well-known JavaScript quirk).
+  for (let i = 0; i < data.length; i++) {
+    console.log(typeof data[i]);
+  }
+
+  // ==========4==============
+  console.log(typeof data[0]); // number
+
+  // ==========5==============
+  console.log(typeof data[2]); // boolean
+}
+
+
+// ---------- 11. ARRAY OF ARRAYS (MATRIX) - 2D ARRAYS ----------
+{
+  // ==========1==============
+  const matrix4x2 = [
+    [1, 2],
+    [3, 4],
+    [5, 6],
+    [7, 8],
+  ];
+  for (let i = 0; i < matrix4x2.length; i++) {
+    console.log(matrix4x2[i][1]); // 2, 4, 6, 8
+  }
+
+  // ==========2==============
+  const marks = [
+    [85, 90, 78],
+    [70, 75, 80],
+    [88, 82, 95],
+    [60, 65, 70],
+  ];
+  for (let j = 0; j < marks[2].length; j++) {
+    console.log(marks[2][j]); // 88, 82, 95
+  }
+
+  // ==========3==============
+  const matrix3x4 = [
+    [1, 2, 3, 4],
+    [5, 6, 7, 8],
+    [9, 10, 11, 12],
+  ];
+  let count = 0;
+  for (let r = 0; r < matrix3x4.length; r++) {
+    for (let c = 0; c < matrix3x4[r].length; c++) {
+      count++;
+    }
+  }
+  console.log(count); // 12
+
+  // ==========4==============
+  const grid = [
+    [1, 2, 3],
+    [4, 5, 6],
+    [7, 8, 9],
+  ];
+  grid[1][1] = 0;
+  console.log(grid); // [[1,2,3],[4,0,6],[7,8,9]]
+
+  // ==========5==============
+  const sample = [
+    [11, 12, 13],
+    [14, 15, 16],
+    [17, 18, 19],
+  ];
+  console.log(sample[0][2]); // 13
+}
+
+
+// ---------- 12. REAL-WORLD EXAMPLE ----------
+{
+  const marks = [
+    [85, 90, 92], // Jenil
+    [70, 75, 80], // Arjun
+    [88, 82, 89], // Krishna
+  ];
+
+  for (let i = 0; i < marks.length; i++) {
+    const studentMarks = marks[i];
+    const total = studentMarks[0] + studentMarks[1] + studentMarks[2];
+    const avg = total / 3;
+    console.log("Student " + (i + 1) + " average: " + avg);
+  }
+
+  // ==========1==============
+  // marks[i] is one student's array of marks (one row of the 2D array).
+
+  // ==========2==============
+  // marks.length gives the number of students automatically, so the loop
+  // still works if students are added or removed.
+
+  // ==========3==============
+  // studentMarks[2] becomes undefined, so total = number + number +
+  // undefined = NaN, and the average is NaN too.
+  const short = [70, 75];
+  const badTotal = short[0] + short[1] + short[2];
+  console.log(badTotal / 3); // NaN
+}
+
+
+// ---------- 13. COMMON MISTAKES ----------
+{
+  // ==========1==============
+  const arr = [10, 20, 30];
+  console.log(arr[3]); // undefined (index 3 does not exist)
+
+  // ==========2==============
+  // arr[arr.length] = 10 does not give an error: it appends 10 at the end.
+  // It is considered poor practice because it is less readable than push(),
+  // and a wrong index (like arr[arr.length + 1]) silently creates empty
+  // slots. Use arr.push(10) instead.
+
+  // ==========3==============
+  // arr[arr.length] = 40 adds 40 AFTER 30 -> [10, 20, 30, 40].
+  // To put 40 in the place of 30 (the last element), use length - 1:
+  let arr2 = [10, 20, 30];
+  arr2[arr2.length - 1] = 40;
+  console.log(arr2); // [10, 20, 40]
+
+  // ==========4==============
+  // A sparse array is an array with empty slots (holes) between elements.
+  // It can be created accidentally by assigning to a far index:
+  let sparse = [1, 2, 3];
+  sparse[10] = 5;
+  console.log(sparse); // [1, 2, 3, <7 empty items>, 5]
+
+  // ==========5==============
+  // False. It does not throw an error; the result is simply undefined.
+
+  // ==========6==============
+  // An array stores ordered values accessed by numeric index (0, 1, 2...).
+  // An object stores data as key-value pairs accessed by names (keys).
+}
+
+
+// ---------- 14. PRACTICE EXERCISES ----------
+{
+  // ==========1==============
+  const numbers = [12, 7, 18, 25, 4, 9, 30];
+  for (let i = 0; i < numbers.length; i++) {
+    if (numbers[i] % 2 === 0) {
+      console.log(numbers[i]); // 12, 18, 4, 30
+    }
+  }
+
+  // ==========2==============
+  const cities = ["Ahmedabad", "Surat", "Rajkot", "Vadodara", "Bhavnagar"];
+  for (let i = cities.length - 1; i >= 0; i--) {
+    console.log(cities[i]);
+  }
+
+  // ==========3==============
+  const scores = [12, 45, 7, 89, 23];
+  let largest = -Infinity;
+  let second = -Infinity;
+  for (let i = 0; i < scores.length; i++) {
+    if (scores[i] > largest) {
+      second = largest;
+      largest = scores[i];
+    } else if (scores[i] > second && scores[i] !== largest) {
+      second = scores[i];
+    }
+  }
+  console.log(second); // 45
+
+  // ==========4==============
+  const colors = ["Red", "Blue", "Green", "Yellow"];
+  colors.push("Purple");
+  colors.unshift("Black");
+  console.log(colors); // ["Black","Red","Blue","Green","Yellow","Purple"]
+
+  // ==========5==============
+  const matrix = [
+    [10, 20, 30],
+    [40, 50, 60],
+  ];
+  let sum = 0;
+  for (let r = 0; r < matrix.length; r++) {
+    for (let c = 0; c < matrix[r].length; c++) {
+      sum += matrix[r][c];
+    }
+  }
+  console.log(sum); // 210
+
+  // ==========6==============
+  const marks = [45, 67, 89, 32, 76, 91, 54];
+  let above50 = 0;
+  for (let i = 0; i < marks.length; i++) {
+    if (marks[i] > 50) {
+      above50++;
+    }
+  }
+  console.log(above50); // 5
+
+  // ==========7==============
+  const square = [
+    [1, 2, 3],
+    [4, 5, 6],
+    [7, 8, 9],
+  ];
+  for (let i = 0; i < square.length; i++) {
+    console.log(square[i][i]); // 1, 5, 9
+  }
+}
