@@ -1,0 +1,380 @@
+==========1==============
+
+function addTwo(a, b) {
+  return a + b;
+}
+console.log(addTwo(5, 3));
+console.log(addTwo(10, 20));
+
+
+ ==========2==============
+   1. Reusability: write once, use many times.
+ 2. Readability: the code is split into small, named pieces.
+ 3. Easy maintenance: fix or update the logic in one place only.
+ 4. Easy debugging: a problem can be traced to one specific function.
+
+ ==========3==============
+ Put the welcome message inside one function and call it at all 6 places.
+ If the message changes, we edit it only once.
+
+==========4==============
+
+console.log("Welcome to CodingGita!");
+console.log("Welcome to CodingGita!");
+
+
+function welcome() {
+  console.log("Welcome to CodingGita!");
+}
+welcome();
+welcome();
+
+==========5==============
+// A coffee machine: you press a button (call), it follows the same steps
+// every time (the function body), and gives you coffee (return value).
+// You do not rebuild the machine for every cup.
+
+==========6==============
+// A function holds one specific task, so if something goes wrong we only
+// check that function instead of searching the whole program.
+
+
+// ---------- SECTION 2: FUNCTION DECLARATION ----------
+
+// ==========1==============
+function displayCourse() {
+  return "JavaScript Fundamentals";
+}
+console.log(displayCourse());
+
+// ==========2==============
+function getStudentStatus() {
+  return "Active Learner";
+}
+let status1 = getStudentStatus();
+console.log(status1);
+
+// ==========3==============
+// It works. Function declarations are hoisted: JavaScript moves the whole
+// declaration to the top of its scope before running the code.
+sayHello();
+function sayHello() {
+  console.log("Hello! I was called before my definition.");
+}
+
+
+
+ ==========1==============
+const showMotto = function () {
+  return "Code. Learn. Grow.";
+};
+console.log(showMotto());
+
+ ==========2==============
+const getSemester = function () {
+  return 3;
+};
+console.log(getSemester());
+
+ ==========3==============
+
+
+try {
+  earlyCall();
+  const earlyCall = function () {
+    return "Too early";
+  };
+} catch (e) {
+  console.log(e.name + ": " + e.message);
+}
+
+
+ ---------- SECTION 4: FUNCTION CALLING ----------
+
+ ==========1==============
+function greetStudent() {
+  return "All the best for your coding journey!";
+}
+console.log(greetStudent());
+console.log(greetStudent());
+console.log(greetStudent());
+console.log(greetStudent());
+
+
+
+ ==========2==============
+const todayFocus = function () {
+  return "Focus on functions today";
+};
+let focus = todayFocus();
+console.log(focus);
+
+
+
+
+ ==========3==============
+function declMessage() {
+  return "Message from declaration";
+}
+const exprMessage = function () {
+  return "Message from expression";
+};
+console.log(declMessage());
+console.log(declMessage());
+console.log(exprMessage());
+console.log(exprMessage());
+
+
+ ---------- SECTION 5: PARAMETERS VS ARGUMENTS ----------
+
+ 
+ ==========1==============
+function subtract(a, b) {
+  return a - b;
+}
+console.log(subtract(50, 18));
+
+
+
+
+ ==========2==============
+const greetUser = function (name) {
+  return "Welcome, " + name + "!";
+};
+console.log(greetUser("Aarav"));
+
+ ==========3==============
+function calculateArea(length, breadth) {
+  return length * breadth;
+}
+console.log(calculateArea(12, 5));
+console.log(calculateArea(8, 9));
+
+
+
+==========4==============
+Parameters are the variable names in the function definition.
+ Arguments are the actual values passed when the function is called.
+ Example: in function add(a, b), a and b are parameters.
+ In add(5, 3), 5 and 3 are arguments.
+
+ ==========5==============
+ Yes. The function still runs, but the missing parameters become undefined.
+function showName(name) {
+  return "Welcome, " + name + "!";
+}
+console.log(showName()); // Welcome, undefined!
+
+
+---------- SECTION 6: RETURN STATEMENT ----------
+
+// ==========1==============
+function squareOfNumber(n) {
+  return n * n;
+}
+console.log(squareOfNumber(9));
+
+// ==========2==============
+function isAdult(age) {
+  if (age >= 18) {
+    return true;
+  }
+  return false;
+}
+console.log(isAdult(17));
+console.log(isAdult(20));
+
+// ==========3==============
+function getFullName(firstName, lastName) {
+  return firstName + " " + lastName;
+}
+console.log(getFullName("Rohit", "Sharma"));
+
+// ==========4==============
+// It returns undefined.
+
+// ==========5==============
+// console.log() only shows a value on the screen; the value is lost.
+// return sends the value back to the caller so it can be stored, reused in
+// calculations, or passed to other functions. This makes the function
+// flexible and reusable.
+
+
+// ---------- SECTION 7: WHY USE FUNCTIONS? ----------
+
+// ==========1==============
+function getTotal(m1, m2, m3) {
+  return m1 + m2 + m3;
+}
+console.log(getTotal(80, 75, 90));
+console.log(getTotal(60, 55, 70));
+console.log(getTotal(90, 85, 95));
+console.log(getTotal(40, 50, 45));
+
+// ==========2==============
+function calculateSimpleInterest(principal, rate, time) {
+  return (principal * rate * time) / 100;
+}
+console.log(calculateSimpleInterest(10000, 5, 2));
+console.log(calculateSimpleInterest(25000, 8, 3));
+
+// ==========3==============
+// Without a function
+let avg1 = (70 + 80 + 90) / 3;
+console.log(avg1);
+let avg2 = (60 + 65 + 55) / 3;
+console.log(avg2);
+
+// With a function
+function findAverage(a, b, c) {
+  return (a + b + c) / 3;
+}
+console.log(findAverage(70, 80, 90));
+console.log(findAverage(60, 65, 55));
+
+// ==========4==============
+// Instead of copying the same logic again and again, we write it once and
+// call it. Example: a bank calculates interest for thousands of customers
+// using one calculateInterest function.
+
+// ==========5==============
+// 1. Reusability: the same code can be used many times.
+// 2. Easy to maintain: update in one place.
+// 3. Readable and organized, and easier to test and debug.
+
+
+// ---------- SECTION 8: FUNCTION SCOPE ----------
+
+// ==========1==============
+function showCity() {
+  let city = "Ahmedabad";
+  console.log(city);
+}
+showCity();
+try {
+  console.log(city);
+} catch (e) {
+  console.log(e.name + ": " + e.message); // ReferenceError: city is not defined
+}
+
+// ==========2==============
+let trainer = "CodingGita Mentor";
+function displayTrainer() {
+  console.log(trainer);
+}
+displayTrainer();
+console.log(trainer);
+
+// ==========3==============
+function demoScope() {
+  let value = 50;
+  console.log(value);
+}
+demoScope();
+try {
+  console.log(value);
+} catch (e) {
+  // ReferenceError: value is not defined, because value exists only
+  // inside the function (local scope).
+  console.log(e.name + ": " + e.message);
+}
+
+// ==========4==============
+// Variables inside a function are private to it. This prevents name clashes
+// with other parts of the program, avoids accidental changes, and frees the
+// memory when the function ends, so programs are safer and easier to read.
+
+// ==========5==============
+// The function uses the local variable. It is closer in scope and shadows
+// the global one. The global variable stays unchanged.
+let color = "Blue"; // global
+function showColor() {
+  let color = "Red"; // local
+  console.log(color); // Red
+}
+showColor();
+console.log(color); // Blue
+
+
+// ---------- SECTION 9: COMBINING FUNCTION CONCEPTS ----------
+
+// ==========1==============
+function generateMessage(name, score) {
+  let result = score >= 40 ? "Pass" : "Fail";
+  return name + " has scored " + score + " and the result is " + result;
+}
+console.log(generateMessage("Aarav", 65));
+console.log(generateMessage("Riya", 35));
+
+// ==========2==============
+function billCalculator(item1, item2, item3) {
+  let total = item1 + item2 + item3;
+  let discount = total >= 1000 ? "Discount Applied" : "No Discount";
+  return "Total amount = " + total + " (" + discount + ")";
+}
+console.log(billCalculator(400, 350, 300));
+console.log(billCalculator(200, 150, 100));
+
+// ==========3==============
+function performanceReport(student, m1, m2, m3) {
+  let total = m1 + m2 + m3;
+  let average = total / 3;
+  let remark = average >= 80 ? "Excellent" : "Keep Improving";
+  return (
+    "Name: " + student +
+    ", Total: " + total +
+    ", Average: " + average.toFixed(2) +
+    ", Remark: " + remark
+  );
+}
+console.log(performanceReport("Aarav", 85, 90, 80));
+console.log(performanceReport("Riya", 60, 70, 65));
+
+// ==========4==============
+// Related tasks stay together in one place, so the code is shorter, avoids
+// repetition, is easier to reuse, and the full logic can be changed or
+// tested in one function.
+
+// ==========5==============
+// Parameters make the function flexible, conditions add decision making,
+// and return gives back a result. Together they make code reusable,
+// organized, readable and easier to maintain.
+
+
+// ---------- SECTION 10: NESTED FUNCTIONS ----------
+
+// ==========1==============
+function mainTask() {
+  function helperTask() {
+    return "Task completed successfully";
+  }
+  return helperTask();
+}
+console.log(mainTask());
+
+// ==========2==============
+function calculateFinal(m1, m2) {
+  function getTotal2() {
+    return m1 + m2;
+  }
+  return "Final marks = " + getTotal2();
+}
+console.log(calculateFinal(40, 45));
+
+// ==========3==============
+function studentStatus(name, marks) {
+  function getGrade() {
+    if (marks >= 80) return "A";
+    if (marks >= 60) return "B";
+    return "C";
+  }
+  return name + " has got grade " + getGrade();
+}
+console.log(studentStatus("Aarav", 85));
+console.log(studentStatus("Riya", 65));
+console.log(studentStatus("Karan", 45));
+
+// ==========4==============
+// The inner function is hidden from the rest of the program and is used
+// only by its outer function. Use nested functions for small helper tasks
+// that belong to one function and should not be accessible elsewhere.
