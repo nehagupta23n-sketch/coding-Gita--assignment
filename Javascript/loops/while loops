@@ -1,0 +1,242 @@
+/ ---------- WHILE LOOP ----------
+
+// ==========1==============
+let i = 1;
+while (i <= 10) {
+  console.log(i);
+  i++;
+}
+
+// ==========2==============
+let sum = 0;
+i = 1;
+while (i <= 10) {
+  sum += i;
+  i++;
+}
+console.log(sum);
+
+// ==========3==============
+function table(num) {
+  let k = 1;
+  while (k <= 10) {
+    console.log(`${num} x ${k} = ${num * k}`);
+    k++;
+  }
+}
+table(5);
+
+// ==========4==============
+function countDigits(n) {
+  let count = 0;
+  if (n === 0) return 1;
+  while (n > 0) {
+    n = Math.floor(n / 10);
+    count++;
+  }
+  return count;
+}
+console.log(countDigits(58372));
+
+// ==========5==============
+function reverseNumber(n) {
+  let rev = 0;
+  while (n > 0) {
+    rev = rev * 10 + (n % 10);
+    n = Math.floor(n / 10);
+  }
+  return rev;
+}
+console.log(reverseNumber(12345));
+
+// ==========6==============
+function sumDigits(n) {
+  let total = 0;
+  while (n > 0) {
+    total += n % 10;
+    n = Math.floor(n / 10);
+  }
+  return total;
+}
+console.log(sumDigits(4729));
+
+
+
+
+
+// ==========7==============
+i = 1;
+while (i <= 100) {
+  if (i % 3 === 0 && i % 5 === 0 && i % 7 !== 0) {
+    console.log(i);
+  }
+  i++;
+}
+
+
+
+
+
+// ==========8==============
+function factorial(n) {
+  let result = 1;
+  while (n > 1) {
+    result *= n;
+    n--;
+  }
+  return result;
+}
+console.log(factorial(5));
+
+// ==========9==============
+
+
+
+function isPalindromeWhile(n) {
+  const original = n;
+  let rev = 0;
+  while (n > 0) {
+    rev = rev * 10 + (n % 10);
+    n = Math.floor(n / 10);
+  }
+  return original === rev;
+}
+console.log(isPalindromeWhile(121) ? "Palindrome number" : "Not a palindrome");
+
+// ==========10==============
+
+function toBinaryWhile(n) {
+  if (n === 0) return "0";
+  let binary = "";
+  while (n > 0) {
+    binary = (n % 2) + binary;
+    n = Math.floor(n / 2);
+  }
+  return binary;
+}
+console.log(toBinaryWhile(13));
+
+
+// ---------- DO-WHILE LOOP ----------
+
+// ==========1==============
+let j = 10;
+do {
+  console.log(j);
+  j--;
+} while (j >= 1);
+
+
+
+// ==========2==============
+j = 2;
+do {
+  console.log(j);
+  j += 2;
+} while (j <= 20);
+
+// ==========3==============
+
+
+
+
+
+function sumN(n) {
+  let total = 0;
+  let k = 1;
+  do {
+    total += k;
+    k++;
+  } while (k <= n);
+  return total;
+}
+console.log(sumN(5));
+
+// ==========4==============
+
+
+function productDigits(n) {
+  let product = 1;
+  do {
+    product *= n % 10;
+    n = Math.floor(n / 10);
+  } while (n > 0);
+  return product;
+}
+console.log(productDigits(234));
+
+// ==========5==============
+
+
+function firstDigit(n) {
+  let digit;
+  do {
+    digit = n % 10;
+    n = Math.floor(n / 10);
+  } while (n > 0);
+  return digit;
+}
+console.log(firstDigit(58372));
+
+// ==========6==============
+
+
+function power(base, exp) {
+  let result = 1;
+  let count = 0;
+  if (exp > 0) {
+    do {
+      result *= base;
+      count++;
+    } while (count < exp);
+  }
+  return result;
+}
+console.log(power(3, 4));
+
+// ==========7==============
+j = 1;
+do {
+  if (j % 4 === 0 && j % 8 !== 0) {
+    console.log(j);
+  }
+  j++;
+} while (j <= 100);
+
+// ==========8==============
+function isPalindromeDoWhile(n) {
+  const original = n;
+  let rev = 0;
+  do {
+    rev = rev * 10 + (n % 10);
+    n = Math.floor(n / 10);
+  } while (n > 0);
+  return original === rev;
+}
+console.log(isPalindromeDoWhile(1221) ? "Palindrome number" : "Not a palindrome");
+
+// ==========9==============
+
+
+function gcd(a, b) {
+  let r;
+  do {
+    r = a % b;
+    a = b;
+    b = r;
+  } while (b !== 0);
+  return a;
+}
+console.log(gcd(48, 18));
+
+// ==========10==============
+
+function toBinaryDoWhile(n) {
+  let binary = "";
+  do {
+    binary = (n % 2) + binary;
+    n = Math.floor(n / 2);
+  } while (n > 0);
+  return binary;
+}
+console.log(toBinaryDoWhile(13));
