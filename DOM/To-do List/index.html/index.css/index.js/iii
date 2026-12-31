@@ -1,0 +1,129 @@
+let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+let taskInput = document.getElementById("taskInput");
+let addBtn = document.getElementById("addBtn");
+let taskList = document.getElementById("taskList");
+let emptyMessage = document.getElementById("emptyMessage");
+let taskCount = document.getElementById("taskCount");
+
+        let currentFilter = "all";
+
+        function saveTasks() {
+            localStorage.setItem("tasks", JSON.stringify(tasks));
+        }
+
+        function addTask() {
+            let taskText = taskInput.value.trim();
+
+            if (taskText === "") {
+                alert("Please enter a task!");
+                return;
+            }
+
+            let task = {
+                id: Date.now(),
+                text: taskText,
+                completed: false
+            };
+
+            tasks.push(task);
+
+            taskInput.value = "";
+
+            saveTasks();
+            displayTasks();
+        }
+
+        function displayTasks() {
+            taskList.innerHTML = "";
+
+            let filteredTasks = tasks.filter(function(task) {
+                if (currentFilter === "pending") {
+                    return !task.completed;
+                }
+
+                if (currentFilter === "completed") {
+                    return task.completed;
+                }
+
+                return true;
+            });
+
+            filteredTasks.forEach(function(task) {
+
+                let li = document.createElement("li");
+
+                if (task.completed) {
+                    li.classList.add("completed");
+                }
+
+                let checkbox = document.createElement("input");
+                checkbox.type = "checkbox";
+                checkbox.checked = task.completed;
+
+                checkbox.addEventListener("change", function() {
+                    task.completed = checkbox.checked;
+                    saveTasks();
+                    displayTasks();
+                });
+
+                let span = document.createElement("span");
+                span.textContent = task.text;
+
+                let deleteBtn = document.createElement("button");
+                deleteBtn.textContent = "Delete";
+                deleteBtn.className = "delete-btn";
+
+                deleteBtn.addEventListener("click", function() {
+                    tasks = tasks.filter(function(t) {
+                        return t.id !== task.id;
+                    });
+
+                    saveTasks();
+                    displayTasks();
+                });
+
+                li.appendChild(checkbox);
+                li.appendChild(span);
+                li.appendChild(deleteBtn);
+
+                taskList.appendChild(li);
+            });
+
+            emptyMessage.style.display =
+                filteredTasks.length === 0 ? "block" : "none";
+
+            let pending = tasks.filter(t => !t.completed).length;
+
+            taskCount.textContent =
+                "Total: " + tasks.length +
+                " | Pending: " + pending +
+                " | Completed: " + (tasks.length - pending);
+        }
+
+        addBtn.addEventListener("click", addTask);
+
+        taskInput.addEventListener("keydown", function(event) {
+            if (event.key === "Enter") {
+                addTask();
+            }
+        });
+
+        document.querySelectorAll(".filter-btn").forEach(function(btn) {
+            btn.addEventListener("click", function() {
+                currentFilter = btn.dataset.filter;
+
+                document.querySelectorAll(".filter-btn").forEach(b => {
+                    b.classList.remove("active");
+                });
+
+                btn.classList.add("active");
+
+                displayTasks();
+            });
+        });
+
+        displayTasks();
+    
+
+       
+         
